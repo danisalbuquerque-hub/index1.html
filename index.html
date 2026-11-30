@@ -1537,7 +1537,7 @@ const WHATS_TEMA = {"Meio ambiente":"para o meio ambiente","Direitos dos animais
 function linkWhats(v){
   let txt = (v.resumo || v.ementa || "").replace(/\s+/g," ").trim();
   // só frases inteiras (até ~200 caracteres); nunca corta no meio da frase
-  { const fr = txt.match(/[^.!?]+[.!?]+/g) || [txt]; let o = "";
+  { const fr = frasesSeguras(txt); let o = "";
     for (const f of fr) { if ((o + f).trim().length > 200 && o) break; o += f; }
     txt = o.trim(); if (txt.length > 260) txt = txt.slice(0,260).replace(/\s+\S*$/,"") + "…"; }
   txt += " (" + v.projeto + ")";
@@ -1569,7 +1569,7 @@ function linkWhats(v){
 
 function linkWhatsGov(v){
   let txt = (v.resumo || v.ementa || "").replace(/\s+/g," ").trim();
-  { const fr = txt.match(/[^.!?]+[.!?]+/g) || [txt]; let o = "";
+  { const fr = frasesSeguras(txt); let o = "";
     for (const f of fr) { if ((o + f).trim().length > 200 && o) break; o += f; }
     txt = o.trim(); if (txt.length > 260) txt = txt.slice(0,260).replace(/\s+\S*$/,"") + "…"; }
   const tit = String(v.projeto||"").replace(/\s+/g," ").trim(); const tcurto = tit.length > 140 ? tit.slice(0,140).replace(/\s+\S*$/,"") + "…" : tit;
@@ -1955,9 +1955,16 @@ function filtrarNivel(n){ filtroNivel = n; montarFiltrosNivel(); montarTabela();
 let MAPA_ECID = {};
 function chaveProjeto(s){ return String(s||"").toUpperCase().replace(/\s+/g," ").trim(); }
 const TIPOS_ENQUETE_CAMARA = ["PL","PLP","PEC","PDL","PDC","MPV","PLV"];
+function frasesSeguras(t){
+  const out=[]; let ini=0; const re=/[.!?]+(?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ"“(])/g; let m;
+  while((m=re.exec(t))!==null){ const ate=m.index+m[0].length, antes=t.slice(ini,m.index).split(/\s+/).pop();
+    if(/^(art|arts|inc|al|n|nº|no|dr|dra|sr|sra|p|pág|fl|fls|cf|ex)$/i.test(antes)) continue;
+    out.push(t.slice(ini,ate).trim()); ini=ate; }
+  const resto=t.slice(ini).trim(); if(resto) out.push(resto); return out;
+}
 function linkWhatsLei(d){
   let txt = (d.resumo || d.ementa || "").replace(/\s+/g," ").trim();
-  { const fr = txt.match(/[^.!?]+[.!?]+/g) || [txt]; let o = "";
+  { const fr = frasesSeguras(txt); let o = "";
     for (const f of fr) { if ((o + f).trim().length > 220 && o) break; o += f; }
     txt = o.trim(); if (txt.length > 280) txt = txt.slice(0,280).replace(/\s+\S*$/,"") + "…"; }
   txt += " (" + d.projeto + ")";
@@ -2091,6 +2098,37 @@ function iniciar(){
  requestAnimationFrame(quadro);
 }
 if(img.complete&&img.naturalWidth)iniciar();else img.addEventListener('load',iniciar);
+})();
+
+/* link do e-mail "ler mais": tocaia.eco.br/?p=PDL%20201%2F2024 abre o painel já nesse projeto, com o resumo inteiro */
+(function(){
+  var p="";try{p=(new URLSearchParams(location.search).get("p")||"").trim();}catch(e){}
+  if(!p||p.length>40) return;
+  var tent=0, feito=false;
+  function norm(t){return String(t||"").replace(/\s+/g," ").toLowerCase();}
+  function achar(raiz){
+    var cards=raiz?raiz.querySelectorAll(".votacao-card,.lei-card,.rcard,.card"):[];
+    for(var i=0;i<cards.length;i++){var t=norm(cards[i].textContent); if(t.indexOf(norm(p))>-1) return cards[i];}
+    return null;
+  }
+  function destacar(c){
+    c.querySelectorAll(".ementa,.lei-texto").forEach(function(e){e.classList.add("aberta");var b=e.nextElementSibling;if(b&&b.classList&&b.classList.contains("ler-mais"))b.style.display="none";});
+    c.scrollIntoView({behavior:"smooth",block:"center"});
+    c.style.outline="3px solid #E5FE00";c.style.outlineOffset="3px";
+    feito=true;
+  }
+  function tentar(){
+    if(feito||++tent>40) return;
+    try{
+      var carregando=document.querySelector("#leisGrid .carregando");
+      if(carregando&&tent<14){setTimeout(tentar,500);return;}
+      mudarAba("consultas"); var c=achar(document.getElementById("abaConsultas"));
+      if(!c){ mudarAba("leis"); var b=document.getElementById("busca"); if(b){b.value=p; montarTabela();} c=achar(document.getElementById("abaLeis")); }
+      if(c){ destacar(c); return; }
+    }catch(e){}
+    setTimeout(tentar,500);
+  }
+  setTimeout(tentar,800);
 })();
 </script>
 </body>
