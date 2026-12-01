@@ -988,9 +988,13 @@ footer .rodape-contato>.canais{grid-column:2;grid-row:1/span 3;padding-top:8px}}
 
 .topo-legenda{margin:6px 0 0;font-size:clamp(11px,.95vw,14px);font-weight:600;letter-spacing:.03em;color:var(--tinta);opacity:.85;text-transform:lowercase;white-space:nowrap;line-height:1.25;}
 .marca-topo{display:block;}
-.btn-hero{display:inline-block;margin-top:clamp(18px,2vw,30px)!important;font-size:clamp(15px,1.5vw,22px)!important;padding:.45em 1.5em!important;}
+.btn-hero{display:inline-block;margin-top:clamp(14px,1.6vw,24px)!important;font-size:clamp(12px,1vw,15px)!important;padding:.4em 1.1em!important;}
 @media(min-width:901px){.topo-dir .btn-alertas{display:none!important;}}
 @media(max-width:900px){.btn-hero,.topo-legenda{display:none!important;}}
+
+@media(min-width:901px){
+ .paineis-cab>.aja{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;display:block!important;width:max-content;margin:-44px 0 30px clamp(250px,22vw,330px)!important;z-index:6!important;font-size:clamp(14px,1.25vw,18px)!important;padding:.3em .9em .26em!important;animation:none!important;transform:rotate(-20deg)!important;box-shadow:2px 2px 0 var(--tinta);border:2px solid var(--tinta);}
+}
 </style>
 </head>
 <body>
@@ -1003,7 +1007,6 @@ footer .rodape-contato>.canais{grid-column:2;grid-row:1/span 3;padding-top:8px}}
     <section class="hero">
       <div class="hero-esq">
         <p class="hero-texto"><span class="ht-f">Painel gratuito que monitora o Congresso e alerta quem se importa com o meio ambiente, os animais e os povos originários.</span></p>
-        <a class="aja" href="#avisos" onclick="return irAvisos(event)" aria-label="Receba os avisos por e-mail">AJA!</a>
       </div>
       <div class="hero-marca"><p class="hero-sub">Enquanto você<br>dormia, o<br>Congresso<br>votou.</p><a class="btn-alertas btn-hero" href="#avisos" onclick="return irAvisos(event)">receba os avisos</a></div>
     </section>
@@ -1014,6 +1017,7 @@ footer .rodape-contato>.canais{grid-column:2;grid-row:1/span 3;padding-top:8px}}
     <div class="paineis-cab">
       <p class="como-rotulo">o painel</p>
       <h2>o que o Congresso espera que você não veja, num só lugar</h2>
+      <a class="aja" href="#avisos" onclick="return irAvisos(event)" aria-label="Receba os avisos por e-mail">AJA!</a>
       <p class="paineis-sub">Escolha um painel para ver os projetos em tramitação, as consultas abertas para votar, as normas do governo federal em consulta, o que já virou lei e as notícias da imprensa.</p>
     </div>
     <div class="temas-lista" aria-label="Temas que a tocaia acompanha">
@@ -2135,6 +2139,21 @@ if(img.complete&&img.naturalWidth)iniciar();else img.addEventListener('load',ini
     setTimeout(tentar,500);
   }
   setTimeout(tentar,800);
+})();
+
+/* desktop: o menu do topo começa na mesma linha vertical do título "enquanto você dormia" */
+(function(){
+  function alinhar(){
+    var t=document.querySelector('.topo'),d=document.querySelector('.topo-dir'),m=document.querySelector('.hero-marca'),w=document.querySelector('.marca-topo');
+    if(!t||!d||!m||!w) return;
+    if(window.innerWidth<901){d.style.removeProperty('margin-left');t.style.removeProperty('justify-content');return;}
+    t.style.setProperty('justify-content','flex-start','important');
+    d.style.setProperty('margin-left','0','important');
+    var x=m.getBoundingClientRect().left-d.getBoundingClientRect().left;
+    if(x>0) d.style.setProperty('margin-left',x+'px','important');
+  }
+  window.addEventListener('resize',alinhar);window.addEventListener('load',function(){alinhar();setTimeout(alinhar,600);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alinhar);
 })();
 </script>
 </body>
