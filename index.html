@@ -985,21 +985,27 @@ footer .rodape-contato>.canais{grid-column:2;grid-row:1/span 3;padding-top:8px}}
 }
 .faixa-votar .fv-selo{background:transparent!important;border-radius:0!important;object-fit:contain!important;width:clamp(84px,7.4vw,110px);height:clamp(84px,7.4vw,110px);}
 @media(max-width:900px){.para-quem{display:none!important;}}
+
+.topo-legenda{margin:6px 0 0;font-size:clamp(11px,.95vw,14px);font-weight:600;letter-spacing:.03em;color:var(--tinta);opacity:.85;text-transform:lowercase;white-space:nowrap;line-height:1.25;}
+.marca-topo{display:block;}
+.btn-hero{display:inline-block;margin-top:clamp(18px,2vw,30px)!important;font-size:clamp(15px,1.5vw,22px)!important;padding:.45em 1.5em!important;}
+@media(min-width:901px){.topo-dir .btn-alertas{display:none!important;}}
+@media(max-width:900px){.btn-hero,.topo-legenda{display:none!important;}}
 </style>
 </head>
 <body>
 
 <div id="telaInicio">
   <div class="cena">
-  <header class="topo"><div class="wordmark">tocaia</div><div class="topo-dir"><nav class="topo-nav" aria-label="Menu principal"><a href="#paineis" onclick="return irSecao(event,'paineis')">painel</a><a href="#comofunciona" onclick="return irSecao(event,'comofunciona')">como funciona</a><a href="#sobre" onclick="return irSecao(event,'sobre')">sobre</a><a class="nav-alertas" href="#avisos" onclick="return irAvisos(event)">receba os avisos</a></nav><a class="btn-alertas" href="#avisos" onclick="return irAvisos(event)">receba os avisos</a><button class="burger burger-capa" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="toggleMenu(this,'.topo-nav')"><span></span><span></span><span></span></button></div></header>
+  <header class="topo"><div class="marca-topo"><div class="wordmark">tocaia</div></div><div class="topo-dir"><nav class="topo-nav" aria-label="Menu principal"><a href="#paineis" onclick="return irSecao(event,'paineis')">painel</a><a href="#comofunciona" onclick="return irSecao(event,'comofunciona')">como funciona</a><a href="#sobre" onclick="return irSecao(event,'sobre')">sobre</a><a class="nav-alertas" href="#avisos" onclick="return irAvisos(event)">receba os avisos</a></nav><a class="btn-alertas" href="#avisos" onclick="return irAvisos(event)">receba os avisos</a><button class="burger burger-capa" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="toggleMenu(this,'.topo-nav')"><span></span><span></span><span></span></button></div></header>
   <div class="hero-wrap">
     <h1 class="sr-only">Tocaia, painel de proteção ambiental, dos animais e dos povos originários</h1>
     <section class="hero">
       <div class="hero-esq">
         <p class="hero-texto"><span class="ht-f">Painel gratuito que monitora o Congresso e alerta quem se importa com o meio ambiente, os animais e os povos originários.</span></p>
-        <a class="aja" href="#avisos" onclick="return irAvisos(event)" aria-label="Receba os avisos por e-mail">AJA</a>
+        <a class="aja" href="#avisos" onclick="return irAvisos(event)" aria-label="Receba os avisos por e-mail">AJA!</a>
       </div>
-      <div class="hero-marca"><p class="hero-sub">Enquanto você<br>dormia, o<br>Congresso<br>votou.</p><p class="hero-legenda">tocaia · painel de proteção ambiental, dos animais e dos povos originários</p></div>
+      <div class="hero-marca"><p class="hero-sub">Enquanto você<br>dormia, o<br>Congresso<br>votou.</p><a class="btn-alertas btn-hero" href="#avisos" onclick="return irAvisos(event)">receba os avisos</a></div>
     </section>
   </div>
   <div class="faixa" aria-hidden="true"><div class="faixa-trilho"><span>vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; </span><span>vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; vote &nbsp;/&nbsp; acompanhe &nbsp;/&nbsp; compartilhe &nbsp;/&nbsp; aja &nbsp;/&nbsp; </span></div></div>
