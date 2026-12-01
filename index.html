@@ -993,8 +993,10 @@ footer .rodape-contato>.canais{grid-column:2;grid-row:1/span 3;padding-top:8px}}
 @media(max-width:900px){.btn-hero,.topo-legenda{display:none!important;}}
 
 @media(min-width:901px){
- .paineis-cab>.aja{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;display:block!important;width:max-content;margin:-44px 0 30px clamp(250px,22vw,330px)!important;z-index:6!important;font-size:clamp(14px,1.25vw,18px)!important;padding:.3em .9em .26em!important;animation:none!important;transform:rotate(-20deg)!important;box-shadow:2px 2px 0 var(--tinta);border:2px solid var(--tinta);}
+ .paineis-cab h2 .aja{position:relative!important;left:auto!important;top:-.15em!important;right:auto!important;bottom:auto!important;display:inline-block!important;width:auto;margin:0 0 0 14px!important;vertical-align:middle;z-index:6!important;font-size:clamp(14px,1.25vw,18px)!important;line-height:1.1!important;font-style:normal!important;padding:.3em .9em .26em!important;animation:none!important;transform:rotate(-20deg)!important;box-shadow:2px 2px 0 var(--tinta);border:2px solid var(--tinta);white-space:nowrap;text-transform:uppercase!important;}
+ .fim-titulo{white-space:nowrap;}
 }
+@media(max-width:900px){.paineis-cab h2 .aja{display:none!important;}}
 </style>
 </head>
 <body>
@@ -1016,8 +1018,7 @@ footer .rodape-contato>.canais{grid-column:2;grid-row:1/span 3;padding-top:8px}}
   <section class="tiles" id="paineis">
     <div class="paineis-cab">
       <p class="como-rotulo">o painel</p>
-      <h2>o que o Congresso espera que você não veja, num só lugar</h2>
-      <a class="aja" href="#avisos" onclick="return irAvisos(event)" aria-label="Receba os avisos por e-mail">AJA!</a>
+      <h2>o que o Congresso espera que você não veja, num só <span class="fim-titulo">lugar<a class="aja" href="#avisos" onclick="return irAvisos(event)" aria-label="Receba os avisos por e-mail">AJA!</a></span></h2>
       <p class="paineis-sub">Escolha um painel para ver os projetos em tramitação, as consultas abertas para votar, as normas do governo federal em consulta, o que já virou lei e as notícias da imprensa.</p>
     </div>
     <div class="temas-lista" aria-label="Temas que a tocaia acompanha">
