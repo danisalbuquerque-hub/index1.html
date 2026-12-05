@@ -2134,7 +2134,7 @@ if(img.complete&&img.naturalWidth)iniciar();else img.addEventListener('load',ini
     try{
       var carregando=document.querySelector("#leisGrid .carregando");
       if(carregando&&tent<14){setTimeout(tentar,500);return;}
-      mudarAba("consultas"); var c=achar(document.getElementById("abaConsultas"));
+      if(!window.__pAberto){window.__pAberto=true;abrir("consultas");}else mudarAba("consultas"); var c=achar(document.getElementById("abaConsultas"));
       if(!c){ mudarAba("leis"); var b=document.getElementById("busca"); if(b){b.value=p; montarTabela();} c=achar(document.getElementById("abaLeis")); }
       if(c){ destacar(c); return; }
     }catch(e){}
