@@ -2130,6 +2130,8 @@ if(img.complete&&img.naturalWidth)iniciar();else img.addEventListener('load',ini
 (function(){
   var p="";try{p=(new URLSearchParams(location.search).get("p")||"").trim();}catch(e){}
   if(!p||p.length>40) return;
+  // abre o painel já, sem esperar os dados chegarem (antes o visitante via a página inicial até a planilha carregar)
+  try{ if(!window.__pAberto){ window.__pAberto=true; abrir("consultas"); } }catch(e){}
   var tent=0, feito=false;
   function norm(t){return String(t||"").replace(/\s+/g," ").toLowerCase();}
   function achar(raiz){
