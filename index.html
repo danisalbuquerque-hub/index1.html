@@ -43,7 +43,7 @@ main{max-width:1100px;margin:0 auto;padding:28px 24px 60px;}
 .secao-titulo{font-size:19px;font-weight:700;margin:0 0 4px;}
 .secao-sub{font-size:13px;color:#5c5648;margin:0 0 14px;}
 
-.radar{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;margin-bottom:34px;-webkit-overflow-scrolling:touch;}
+.radar{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding-bottom:8px;margin-bottom:34px;-webkit-overflow-scrolling:touch;}
 .radar::-webkit-scrollbar{height:6px;}
 .radar::-webkit-scrollbar-thumb{background:#d8cba3;border-radius:3px;}
 .rcard{flex:0 0 250px;background:var(--branco);border-radius:14px;padding:14px 16px;border-left:6px solid var(--vermelho);box-shadow:0 2px 6px rgba(0,0,0,.06);}
@@ -131,6 +131,8 @@ footer .sobre-proj strong{font-weight:700;color:inherit;}
 footer .rodape-fim{max-width:1200px;margin:56px auto 0;padding-top:22px;border-top:2px solid #333;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:#9a9a9a;}
 footer .rodape-fim a{color:#e9e2cf;text-decoration:none;border-bottom:1px solid #555;}
 footer .rodape-fim a:hover{color:var(--mostarda);border-color:var(--mostarda);}
+.ver-retro{background:none;border:0;padding:0;margin-left:6px;color:#003399;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;}
+.rcard .faixa-retro.recolhida{padding:7px 10px;}
 </style>
 
 <style>
@@ -1819,6 +1821,17 @@ function montarRadar(){
       <div class="dias">${esc(d.situacao)} · ${fmtData(d.data)}</div>
       <a class="abrir" href="${d.link}" target="_blank" rel="noopener">Ver tramitação →</a>
     </div>`).join("");
+  document.querySelectorAll("#radar .faixa-retro:not(.faixa-ok)").forEach(f=>{
+    const cheio = f.innerHTML, rot = (f.querySelector("b")||{textContent:"Contém retrocesso:"}).textContent.replace(/:\s*$/,"");
+    const compacto = '⚠ <b>'+rot+'</b> <button type="button" class="ver-retro">ver o retrocesso</button>';
+    f.classList.add("recolhida"); f.innerHTML = compacto;
+    f.addEventListener("click",e=>{
+      if(!e.target.classList.contains("ver-retro")) return;
+      const abrir = f.classList.contains("recolhida");
+      f.classList.toggle("recolhida",!abrir);
+      f.innerHTML = abrir ? cheio + ' <button type="button" class="ver-retro">ocultar</button>' : compacto;
+    });
+  });
 }
 
 let filtroRecente = false;
@@ -1902,6 +1915,7 @@ function irInicio(){
   document.getElementById("telaApp").style.display = "none";
   document.getElementById("telaInicio").style.display = "block";
   window.scrollTo({top:0});
+  if(window.__alinharTopo){ window.__alinharTopo(); setTimeout(window.__alinharTopo,80); }
 }
 function atualizarContadores(){
   const set = (id, t) => { const e = document.getElementById(id); if(e) e.textContent = t; };
@@ -2154,6 +2168,7 @@ if(img.complete&&img.naturalWidth)iniciar();else img.addEventListener('load',ini
     var x=m.getBoundingClientRect().left-d.getBoundingClientRect().left;
     if(x>0) d.style.setProperty('margin-left',x+'px','important');
   }
+  window.__alinharTopo=alinhar;
   window.addEventListener('resize',alinhar);window.addEventListener('load',function(){alinhar();setTimeout(alinhar,600);});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alinhar);
 })();
