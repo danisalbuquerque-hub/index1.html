@@ -1792,7 +1792,7 @@ function irRisco(cat){
 
 function montarVotacaoPopular(){
   const el = document.getElementById("votacaoPopular");
-  const lista = VOTACAO_POPULAR.filter(v => (filtroVotacao==="Todos" || v.categoria===filtroVotacao) && (filtroNivelVot==="Todos" || v.nivel===filtroNivelVot));
+  const lista = VOTACAO_POPULAR.filter(v => (filtroVotacao==="Todos" || v.categoria===filtroVotacao) && (filtroNivelVot==="Todos" || v.nivel===filtroNivelVot) && (!window.__soProjeto || String(v.projeto||'').replace(/\s+/g,' ').trim().toLowerCase()===window.__soProjeto));
   if(lista.length===0){
     el.innerHTML = '<p style="font-size:13px;color:#7a755f;">Nenhuma votação popular aberta encontrada para esse filtro.</p>';
     return;
@@ -1805,6 +1805,7 @@ function montarVotacaoPopular(){
       <div class="acoes">${emSancao(v) ? '<div class="ia-nota">O Senado já votou: o projeto segue para a sanção. Agora a pressão é pelo veto.</div>' : '<a class="votar-btn" href="'+v.link+'" target="_blank" rel="noopener">'+pl.btn+'</a>'}<a class="whats-btn" href="${linkWhats(v)}" target="_blank" rel="noopener"><svg class="zap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>${engBotaoJa(v)}</div>
       <div class="apos-voto">votou? <a href="#avisos" onclick="return irAvisos(event)">receba a próxima consulta por e-mail</a></div>
     </div>`; }).join("");
+  if(window.__soProjeto) el.querySelectorAll(".ementa").forEach(function(e){e.classList.add("aberta");});
 }
 
 function mudarAba(nome){
@@ -2164,7 +2165,28 @@ if(img.complete&&img.naturalWidth)iniciar();else img.addEventListener('load',ini
     try{
       var carregando=document.querySelector("#leisGrid .carregando");
       if(carregando&&tent<14){setTimeout(tentar,500);return;}
-      if(!window.__pAberto){window.__pAberto=true;abrir("consultas");}else mudarAba("consultas"); var c=achar(document.getElementById("abaConsultas"));
+      if(!window.__pAberto){window.__pAberto=true;abrir("consultas");}else mudarAba("consultas");
+      // link de consulta (e-mail): mostra só o projeto, com aviso e botão para ver todas
+      if(typeof VOTACAO_POPULAR!=="undefined" && VOTACAO_POPULAR.length){
+        var alvo=norm(p).trim();
+        var achou=VOTACAO_POPULAR.some(function(v){return norm(v.projeto).trim()===alvo;});
+        if(achou){
+          window.__soProjeto=alvo; filtroVotacao="Todos"; filtroNivelVot="Todos";
+          try{montarFiltrosVotacao();}catch(e){}
+          montarVotacaoPopular();
+          if(!document.getElementById("soProjetoAviso")){
+            var av=document.createElement("div"); av.id="soProjetoAviso";
+            av.style.cssText="margin:0 0 14px;padding:12px 16px;border:2px solid #003399;border-radius:10px;background:#FBFAF6;color:#003399;font-weight:700;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;";
+            av.innerHTML='<span>Mostrando só: '+p.replace(/[<>&]/g,"")+'</span><button type="button" style="all:unset;cursor:pointer;font-weight:800;text-decoration:underline;">ver todas as consultas ('+VOTACAO_POPULAR.length+')</button>';
+            av.querySelector("button").onclick=function(){window.__soProjeto=null;av.remove();montarVotacaoPopular();};
+            var g=document.getElementById("votacaoPopular"); g.parentNode.insertBefore(av,g);
+          }
+          feito=true;
+          var sec=document.getElementById("soProjetoAviso"); if(sec) sec.scrollIntoView({behavior:"smooth",block:"center"});
+          return;
+        }
+      }
+      var c=achar(document.getElementById("abaConsultas"));
       if(!c && (aba==="c" || (typeof VOTACAO_POPULAR!=="undefined" && !VOTACAO_POPULAR.length && tent<30)) ){ setTimeout(tentar,500); return; }
       if(!c){ mudarAba("leis"); var b=document.getElementById("busca"); if(b){b.value=p; montarTabela();} c=achar(document.getElementById("abaLeis")); }
       if(c){ destacar(c); return; }
